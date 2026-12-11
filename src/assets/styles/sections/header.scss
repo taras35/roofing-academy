@@ -76,6 +76,10 @@
       @include mobile-above {
         gap: rem(17);
       }
+
+      @include hover {
+        color: var(--color-green);
+      }
     }
 
     &-pdf {
@@ -162,20 +166,35 @@
     &-viber,
     &-whatsup,
     &-tg {
+      cursor: pointer;
+      transition-duration: var(--transition-duration);
+
       @include flex-center;
       border-radius: 50%;
     }
 
     &-viber {
-      background-color: var(--color-purple);
+      background-color: rgba(151, 111, 204, 1);
+
+      @include hover {
+        background-color: rgba(151, 111, 204, .8);
+      }
     }
 
     &-whatsup {
-      background-color: var(--color-green);
+      background-color: rgba(18, 200, 104, 1);
+
+      @include hover {
+        background-color: rgba(18, 200, 104, .8);
+      }
     }
 
     &-tg {
-      background-color: var(--color-blue);
+      background-color: rgba(5, 160, 235, 1);
+
+      @include hover {
+        background-color: rgba(5, 160, 235, .8);
+      }
     }
   }
 
@@ -221,6 +240,10 @@
   &__phone {
     @include mobile-above {
       font-size: rem(22);
+    }
+
+    @include hover {
+      color: var(--color-green);
     }
   }
 
