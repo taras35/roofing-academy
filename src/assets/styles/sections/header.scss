@@ -1,5 +1,334 @@
+@use "../helpers" as *;
+
 .header {
-  background-color: #31141E;
-  min-height: 100px;
-  color: #21e27c;
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  width: 100%;
+
+  --burgerButtonGap: 5px;
+  --burgerLineHeight: 2px;
+
+  &__overlay-menu {
+    position: fixed;
+    inset: 0;
+    border: none;
+
+    @include mobile-above {
+      display: contents;
+    }
+  }
+
+  &__menu {
+    &-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: start;
+
+      @include mobile-above {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    &-link {
+      text-transform: uppercase;
+      font-weight: 500;
+
+      @include mobile-above {
+        line-height: rem(22);
+        padding-block: rem(40);
+      }
+    }
+  }
+
+  &__info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__description {
+    p {
+      display: inline;
+
+      @include mobile-above {
+        display: block;
+      }
+    }
+
+    @include mobile-above {
+      max-width: rem(205);
+      font-size: rem(12);
+      text-align: center;
+
+      p:not(:last-child) {
+        margin-bottom: rem(20);
+      }
+    }
+  }
+
+  &__download {
+    &-link {
+      gap: 17px;
+
+      @include mobile-above {
+        gap: rem(17);
+      }
+    }
+
+    &-pdf {
+      @include flex-center();
+
+      width: 44px;
+      height: 44px;
+      color: var(--color-green);
+      font-size: 11px;
+      background-color: var(--color-white);
+      border-radius: 50%;
+
+      @include mobile-above {
+        width: rem(44);
+        height: rem(44);
+        font-size: rem(11);
+      }
+    }
+
+    &-text {
+      @include flex-center();
+
+      font-size: 12px;
+      text-decoration: underline dotted;
+      text-decoration-color: var(--color-green);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+
+      @include mobile-above {
+        font-size: rem(12);
+        text-decoration-thickness: rem(2);
+        text-underline-offset: rem(5);
+      }
+    }
+  }
+
+  &__logo {
+    max-width: rem(274);
+  }
+
+  &__socials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    align-items: center;
+    justify-items: center;
+
+    @include mobile-above {
+      font-size: rem(12);
+      column-gap: rem(14);
+      row-gap: rem(17);
+
+      &-viber,
+      &-whatsup,
+      &-tg {
+        width: rem(44);
+        height: rem(44);
+      }
+
+      &-text::before {
+        width: rem(4);
+        height: rem(4);
+        left: rem(-4);
+      }
+    }
+
+    &-text {
+      position: relative;
+      grid-column: span 3;
+    }
+
+    &-text::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -4px;
+      translate: -50% -50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--color-green);
+    }
+
+    &-viber,
+    &-whatsup,
+    &-tg {
+      @include flex-center;
+      border-radius: 50%;
+    }
+
+    &-viber {
+      background-color: var(--color-purple);
+    }
+
+    &-whatsup {
+      background-color: var(--color-green);
+    }
+
+    &-tg {
+      background-color: var(--color-blue);
+    }
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    @include mobile-above {
+      gap: rem(5);
+    }
+  }
+
+  &__schedule {
+    display: flex;
+    gap: 5px;
+    position: relative;
+
+    li:not(:last-child)::after {
+      content: ',';
+    }
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -4px;
+      translate: -50% -50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--color-green);
+    }
+
+    @include mobile-above {
+      gap: rem(5);
+      font-size: rem(12);
+      left: rem(-4);
+    }
+  }
+
+  &__phone {
+    @include mobile-above {
+      font-size: rem(22);
+    }
+  }
+
+  &__callback-button {
+    color: var(--color-green);
+    text-decoration: underline dotted;
+    text-decoration-color: var(--color-green);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    background-color: transparent;
+    border: none;
+
+    @include mobile-above {
+      font-size: rem(12);
+      text-decoration-thickness: rem(2);
+      text-underline-offset: rem(5);
+    }
+  }
+
+  &__burger {
+    &-button {
+      @include flex-center(true);
+      flex-direction: column;
+      gap: var(--burgerButtonGap);
+      width: 44px;
+      height: 44px;
+      background-color: transparent;
+      border: none;
+      border-radius: var(--border-radius-xxxs);
+
+      @include hover {
+        .header__burger-line {
+          background-color: var(--color-orange);
+        }
+      }
+
+      &.is-active {
+        .header__burger-line--1 {
+          --translateY: calc(var(--burgerButtonGap) + var(--burgerLineHeight));
+
+          transform:
+            translateY(var(--translateY))
+            rotate(45deg);
+        }
+
+        .header__burger-line--2 {
+          transform: scale(0);
+        }
+
+        .header__burger-line--3 {
+          --translateY: calc((var(--burgerButtonGap) + var(--burgerLineHeight)) * -1);
+
+          transform: translateY(var(--translateY))
+          rotate(-45deg);
+        }
+      }
+    }
+
+    &-line {
+      display: block;
+      width: 20px;
+      height: var(--burgerLineHeight);
+      background-color: var(--color-black);
+      border-radius: var(--border-radius-xxxs);
+      transition:
+        transform
+        var(--transition-duration-longer)
+        cubic-bezier(0.4, 0, 0.2, 1),
+        background-color
+        var(--transition-duration)
+        cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+
+  &__home-icon {
+    fill: var(--color-orange);
+
+    @include mobile-above {
+      width: rem(23);
+      height: rem(22);
+    }
+  }
+
+  &__viber-icon {
+    fill: var(--color-white);
+
+    @include mobile-above {
+      width: rem(20);
+      height: rem(20);
+    }
+  }
+
+  &__whatsup-icon {
+    fill: var(--color-white);
+
+    @include mobile-above {
+      width: rem(20);
+      height: rem(20);
+    }
+  }
+
+  &__tg-icon {
+    fill: var(--color-white);
+
+    @include mobile-above {
+      width: rem(18);
+      height: rem(15);
+    }
+  }
 }
+//aria-expanded на бургере и aria-hidden на скрытом меню

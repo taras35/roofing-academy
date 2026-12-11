@@ -1,3 +1,3 @@
-import '/src/assets/styles/main.scss'
+import './assets/styles/main.scss'
 
-console.log('hihihi')
+console.log('Hi!')

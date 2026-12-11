@@ -1,0 +1,35 @@
+@use "./helpers" as *;
+
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: rem(175);
+
+  @include mobile {
+    padding-inline: 15px;
+  }
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.visible-mobile {
+  @include mobile-above {
+    display: none !important;
+  } 
+}
+
+.hidden-mobile {
+  @include mobile {
+    display: none !important;
+  }
+}
+
+.semi-bold {
+  font-weight: 600;
+}
+
+.bold {
+  font-weight: 700;
+}

@@ -1,0 +1,72 @@
+@use "./helpers" as *;
+
+html {
+  font-size: var(--font-size-base);
+
+  &.is-lock {
+    overflow: hidden;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family-base), "Arial", sans-serif;
+  font-weight: 400;
+  color: var(--color-black);//Поменять в соответствии с макетом
+  background-color: var(--color-white);//Поменять в соответствии с макетом
+}
+
+main {
+  flex-grow: 1;
+}
+
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+  color: var(--color-black);//Поменять в соответствии с макетом
+}
+
+h1, .h1 {//Поменять в соответствии с макетом
+  font-size: rem(55);
+  font-weight: 700;
+}
+
+a,
+button,
+input,
+label,
+textarea,
+select,
+svg * {
+  transition-duration: var(--transition-duration);
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a {
+  color: inherit;//Поменять в соответствии с макетом
+
+  @include hover {
+    color: var(--color-orange);//Поменять в соответствии с макетом
+  }
+
+  &[class] {
+    text-decoration: none;//Оставит подчеркивание ссылкам в тексте, созданным не разработчиком
+  }
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  @include focus-visible;
+}
+
+//Рещает баг с бесконечным расширением элементов слайдера swiper
+:has(.swiper) {
+  min-width: 0;
+}
