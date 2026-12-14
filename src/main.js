@@ -1,3 +1,4 @@
 import './assets/styles/main.scss'
+import OverlayMenu from "./modules/OverlayMenu";
 
-console.log('Hi!')
+new OverlayMenu()

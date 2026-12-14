@@ -55,6 +55,17 @@ a {
 
   &[class] {
     text-decoration: none;//Оставит подчеркивание ссылкам в тексте, созданным не разработчиком
+    &:active {
+      scale: 1.05;
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+}
+
+button {
+  &:active {
+    scale: 1.05;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -64,6 +75,10 @@ p {
 
 :focus-visible {
   @include focus-visible;
+}
+
+dialog:not([open]) {
+  display: none;
 }
 
 //Рещает баг с бесконечным расширением элементов слайдера swiper
