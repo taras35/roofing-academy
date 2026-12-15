@@ -32,7 +32,10 @@ h6, .h6 {
 
 h1, .h1 {//Поменять в соответствии с макетом
   font-size: rem(55);
-  font-weight: 700;
+}
+
+h3, .h3 {
+  font-size: rem(32);
 }
 
 a,
@@ -55,6 +58,7 @@ a {
 
   &[class] {
     text-decoration: none;//Оставит подчеркивание ссылкам в тексте, созданным не разработчиком
+
     &:active {
       scale: 1.05;
       -webkit-tap-highlight-color: transparent;
@@ -78,7 +82,9 @@ p {
 }
 
 dialog:not([open]) {
-  display: none;
+  @include mobile {
+    display: none;
+  }
 }
 
 //Рещает баг с бесконечным расширением элементов слайдера swiper
