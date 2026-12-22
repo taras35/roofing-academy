@@ -1,8 +1,12 @@
+@use "./helpers" as *;
+
 :root {
   --color-white: #FFFFFF;
   --color-black: #1C1C1C;
   --color-green: #12C868;
+  --color-green-hover: #21E27C;
   --color-orange: #F38120;
+  --color-orange-hover: #FD9C49;
   --color-purple: #976FCC;
   --color-blue: #05A0EB;
   --color-light-blue: #EDF2F5;
@@ -22,7 +26,10 @@
   --border-radius-xxxs: 4px;
 
   --font-family-base: 'Montserrat', sans-serif;
-  --font-size-base: calc(100vw / 1920 * 14);
+  --font-size-base: min(
+    calc(100vw / #{$design-width} * #{$base-size}),
+    calc(100vh / #{$design-height} * #{$base-size})
+  );
 
   --transition-duration: .2s;
   --transition-duration-longer: .4s;
