@@ -27,11 +27,10 @@
   &__features {
     @include abs-x;
     bottom: 5px;
-    translate: -50% 81%;
+    translate: -50% 75%;
     background-color: var(--color-white);
     padding: 0px 45px 25px 23px;
-    min-height: 367px;
-    flex: 0 0 225px;
+    width: 225px;
     border-radius: 20px;
     filter: drop-shadow(0 0 75px rgba(0, 0, 0, 0.03));
     transition:
@@ -53,23 +52,58 @@
 
     &.is-active {
       translate: -50% 0;
+
+      .hero__features-item::after,
+      .hero__features-item:not(:first-child) {
+        @include show;
+      }
+    }
+
+    &:not(.is-active) {
+      .hero__features-item::after,
+      .hero__features-item:not(:first-child) {
+        @include hide;
+      }
+
+      @include mobile-above {
+        .hero__features-item::after,
+        .hero__features-item:not(:first-child) {
+          @include show;
+        }
+      }
     }
 
     @include mobile-above {
+      position: relative;
+      top: 0;
+      left: 0;
+      translate: 0 0;
       padding-inline: rem(32);
       padding-block: rem(0) rem(40);
       flex: 0 0 rem(225);
       min-height: rem(581);
       border-radius: rem(20);
-      position: relative;
-      top: 0;
-      left: 0;
-      translate: 0 0;
 
       &::before {
         top: rem(-20);
         border-radius: rem(20);
         transform: skewY(6deg);
+      }
+    }
+
+    &-hint {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 7px);
+      max-width: 112px;
+      font-size: 6px;
+      line-height: 8px;
+      color: var(--color-grey);
+      @include show;
+      transition: all var(--transition-duration) ease;
+
+      &.is-active {
+        @include hide;
       }
     }
 
@@ -92,12 +126,14 @@
     &-item {
       position: relative;
       max-width: 140px;
+      transition: all var(--transition-duration) ease;
 
       @include mobile-above {
         max-width: rem(140);
       }
 
       &:not(:last-child)::after {
+        @include show;
         content: '';
         position: absolute;
         left: 0;
@@ -108,6 +144,8 @@
         background-image: url('../../images/shadow.png');
         background-repeat: no-repeat;
         background-size: cover;
+        transition: all var(--transition-duration) ease;
+
         @include mobile-above {
           bottom: rem(-50);
         }
@@ -160,10 +198,12 @@
     font-weight: 300;
     line-height: 1.67;
     margin-bottom: 5px;
+    text-align: center;
 
     @include mobile-above {
       font-size: rem(55);
       line-height: 1.5;
+      text-align: left;
       margin-bottom: rem(20);
     }
   }
@@ -171,12 +211,14 @@
   &__subtitle-box {
     display: flex;
     align-items: center;
+    justify-content: center;
     margin-bottom: 17px;
     gap: 8px;
 
     @include mobile-above {
       margin-bottom: rem(45);
       gap: rem(16);
+      justify-content: flex-start;
     }
   }
 
