@@ -51,7 +51,7 @@
     }
 
     &.is-active {
-      translate: -50% 0;
+      translate: -50% -10%;
 
       .hero__features-item::after,
       .hero__features-item:not(:first-child) {
@@ -126,6 +126,7 @@
     &-item {
       position: relative;
       max-width: 140px;
+      width: 100%;
       transition: all var(--transition-duration) ease;
 
       @include mobile-above {
@@ -137,17 +138,17 @@
         content: '';
         position: absolute;
         left: 0;
-        right: 0;
-        bottom: -42px;
+        top: 100%;
         width: 100%;
-        height: 50px;
+        height: 54px;
         background-image: url('../../images/shadow.png');
         background-repeat: no-repeat;
         background-size: cover;
+        background-position: center;
         transition: all var(--transition-duration) ease;
 
         @include mobile-above {
-          bottom: rem(-50);
+          height: rem(54);
         }
       }
     }
@@ -236,8 +237,6 @@
       height: rem(10);
 
       rect {
-        width: rem(7.71495);
-        height: rem(7.71495);
         stroke-width: 1.5;
         stroke: var(--color-green);
       }

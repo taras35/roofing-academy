@@ -146,7 +146,11 @@
               <li><b class="bold">Сб</b> <time datetime="10:00">10:00</time>–<time datetime="18:00">18:00</time></li>
             </ul>
             <a class="header__phone semi-bold" href="tel:+78002225460">8 (800) 222-54-60</a>
-            <button class="header__callback-button semi-bold" type="button">Позвоните мне</button>
+            <button
+              class="header__callback-button semi-bold"
+              type="button"
+              data-js-popup-trigger="data-js-popup-body-1"
+            >Позвоните мне</button>
           </div>
 <!--          aria-expanded на бургере и aria-hidden на скрытом меню-->
           <button
@@ -241,10 +245,10 @@
                   viewBox="0 0 58 10"
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  <rect class="circle-1" x="0.75" y="0.75" rx="3.85748"/>
-                  <rect class="circle-2" x="17.0117" y="0.75" rx="3.85748"/>
-                  <rect class="circle-3" x="33.2734" y="0.75" rx="3.85748"/>
-                  <rect class="circle-4" x="49.535" y="0.75" rx="3.85748"/>
+                  <rect class="circle-1" x="0.75" y="0.75" width="7.71495" height="7.71495"  rx="3.85748"/>
+                  <rect class="circle-2" x="17.0117" y="0.75" width="7.71495" height="7.71495"  rx="3.85748"/>
+                  <rect class="circle-3" x="33.2734" y="0.75" width="7.71495" height="7.71495"  rx="3.85748"/>
+                  <rect class="circle-4" x="49.535" y="0.75" width="7.71495" height="7.71495"  rx="3.85748"/>
                 </svg>
                 <svg
                   class="hero__subtitle-circles--mobile visible-mobile"
@@ -261,6 +265,7 @@
                 <button
                   class="hero__button hero__button--green"
                   type="button"
+                  data-js-popup-trigger="data-js-popup-body-2"
                 >
                   <span>Рассчитать стоимость материалов и монтажа</span>
                   <svg
@@ -275,6 +280,7 @@
                 <button
                   class="hero__button hero__button--orange"
                   type="button"
+                  data-js-popup-trigger="data-js-popup-body-3"
                 >
                   <span>записаться на просмотр объектов</span>
                   <svg
@@ -310,13 +316,26 @@
         </div>
       </section>
       <section class="content"></section>
-      <div class="popup">
+      <div class="popup" data-js-popup-body-1>
         <div class="popup__inner">
-          <h3 class="popup__title">Быстро оставить заявку</h3>
+          <button
+            class="popup__close"
+            type="button"
+            data-js-popup-close
+          >
+            <svg
+              class="popup__close-icon"
+              viewBox="0 0 20 21"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M19.3588 16.5662L13.1187 10.2029L19.3588 3.83955C20.2137 2.96615 20.2137 1.53695 19.3588 0.663556C18.4927 -0.221185 17.1048 -0.221185 16.2387 0.663556L10.0097 7.02689L3.7696 0.663556C2.90354 -0.209842 1.51561 -0.221185 0.649549 0.663556C-0.205413 1.5483 -0.205413 2.96615 0.649549 3.83955L6.88966 10.2029L0.649549 16.5662C-0.216516 17.4396 -0.216516 18.8688 0.649549 19.7422C1.08258 20.1846 1.64885 20.4001 2.20402 20.4001C2.75919 20.4001 3.33657 20.1846 3.7585 19.7422L10.0097 13.3902L16.2498 19.7536C16.6829 20.1959 17.238 20.4114 17.8043 20.4114C18.3706 20.4114 18.9368 20.1959 19.3588 19.7536C20.2137 18.8688 20.2137 17.4396 19.3588 16.5662Z"/>
+            </svg>
+          </button>
+          <h3 class="popup__title">Быстро <br>оставить заявку</h3>
           <div class="popup__text">
             <p>Введите номер, мы позвоним вам в течение 10 минут в рабочее время</p>
           </div>
-          <ul class="hpopup__schedule">
+          <ul class="popup__schedule">
             <li>Пн–Пт <time datetime="09:00">09:00</time>–<time datetime="18:00">18:00</time></li>
             <li>Сб <time datetime="10:00">10:00</time>–<time datetime="18:00">18:00</time></li>
           </ul>
@@ -324,8 +343,110 @@
             class="popup__form"
             action=""
           >
-            <label for="popup-input-tel">Введите номер телефона</label>
-            <input id="popup-input-tel">
+            <label
+              class="popup__label"
+              for="popup-input-tel"
+            >
+              Введите номер телефона
+            </label>
+            <input
+              class="popup__input"
+              id="popup-input-tel"
+              type="tel"
+            >
+            <button
+              class="popup__button"
+              type="submit"
+            >
+              Позвоните мне
+            </button>
+            <div class="popup__privacy">
+              <input
+                id="popup-checkbox"
+                class="popup__privacy-checkbox"
+                type="checkbox"
+              >
+              <label
+                class="popup__privacy-label"
+                for="popup-checkbox"
+              >
+                Нажимая кнопку вы соглашаетесь с условиями
+              </label>
+              <button
+                class="popup__privacy-button"
+                type="button"
+              >
+                Политики конфиденциальности
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+      <div class="popup" data-js-popup-body-2>
+        <div class="popup__inner">
+          <button
+            class="popup__close"
+            type="button"
+            data-js-popup-close
+          >
+            <svg
+              class="popup__close-icon"
+              viewBox="0 0 20 21"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M19.3588 16.5662L13.1187 10.2029L19.3588 3.83955C20.2137 2.96615 20.2137 1.53695 19.3588 0.663556C18.4927 -0.221185 17.1048 -0.221185 16.2387 0.663556L10.0097 7.02689L3.7696 0.663556C2.90354 -0.209842 1.51561 -0.221185 0.649549 0.663556C-0.205413 1.5483 -0.205413 2.96615 0.649549 3.83955L6.88966 10.2029L0.649549 16.5662C-0.216516 17.4396 -0.216516 18.8688 0.649549 19.7422C1.08258 20.1846 1.64885 20.4001 2.20402 20.4001C2.75919 20.4001 3.33657 20.1846 3.7585 19.7422L10.0097 13.3902L16.2498 19.7536C16.6829 20.1959 17.238 20.4114 17.8043 20.4114C18.3706 20.4114 18.9368 20.1959 19.3588 19.7536C20.2137 18.8688 20.2137 17.4396 19.3588 16.5662Z"/>
+            </svg>
+          </button>
+          <h3 class="popup__title">Рассчитать стоимость материалов и монтажа</h3>
+          <div class="popup__text">
+            <p>Введите номер, мы позвоним вам в течение 10 минут в рабочее время</p>
+          </div>
+          <ul class="popup__schedule">
+            <li>Пн–Пт <time datetime="09:00">09:00</time>–<time datetime="18:00">18:00</time></li>
+            <li>Сб <time datetime="10:00">10:00</time>–<time datetime="18:00">18:00</time></li>
+          </ul>
+          <form
+            class="popup__form"
+            action=""
+          >
+            <label class="popup__label" for="popup-input-tel-2">Введите номер телефона</label>
+            <input class="popup__input" id="popup-input-tel-2">
+            <button class="popup__button">
+              Позвоните мне
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="popup" data-js-popup-body-3>
+        <div class="popup__inner">
+          <button
+            class="popup__close"
+            type="button"
+            data-js-popup-close
+          >
+            <svg
+              class="popup__close-icon"
+              viewBox="0 0 20 21"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M19.3588 16.5662L13.1187 10.2029L19.3588 3.83955C20.2137 2.96615 20.2137 1.53695 19.3588 0.663556C18.4927 -0.221185 17.1048 -0.221185 16.2387 0.663556L10.0097 7.02689L3.7696 0.663556C2.90354 -0.209842 1.51561 -0.221185 0.649549 0.663556C-0.205413 1.5483 -0.205413 2.96615 0.649549 3.83955L6.88966 10.2029L0.649549 16.5662C-0.216516 17.4396 -0.216516 18.8688 0.649549 19.7422C1.08258 20.1846 1.64885 20.4001 2.20402 20.4001C2.75919 20.4001 3.33657 20.1846 3.7585 19.7422L10.0097 13.3902L16.2498 19.7536C16.6829 20.1959 17.238 20.4114 17.8043 20.4114C18.3706 20.4114 18.9368 20.1959 19.3588 19.7536C20.2137 18.8688 20.2137 17.4396 19.3588 16.5662Z"/>
+            </svg>
+          </button>
+          <h3 class="popup__title">Записаться на просмотр объектов</h3>
+          <div class="popup__text">
+            <p>Введите номер, мы позвоним вам в течение 10 минут в рабочее время</p>
+          </div>
+          <ul class="popup__schedule">
+            <li>Пн–Пт <time datetime="09:00">09:00</time>–<time datetime="18:00">18:00</time></li>
+            <li>Сб <time datetime="10:00">10:00</time>–<time datetime="18:00">18:00</time></li>
+          </ul>
+          <form
+            class="popup__form"
+            action=""
+          >
+            <label class="popup__label" for="popup-input-tel-3">Введите номер телефона</label>
+            <input class="popup__input" id="popup-input-tel-3">
             <button class="popup__button">
               Позвоните мне
             </button>
