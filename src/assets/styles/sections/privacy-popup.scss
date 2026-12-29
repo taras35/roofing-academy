@@ -1,0 +1,45 @@
+@use "../helpers" as *;
+
+.privacy-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 102;
+  @include hide;
+  transition: all var(--transition-duration) ease;
+
+  &.is-active {
+    @include show;
+  }
+
+  &__inner {
+    @include abs-center;
+    background-color: var(--color-light-blue);
+    overflow: auto;
+
+    @include mobile-above {
+      width: 70%;
+      min-height: rem(500);
+      max-height: calc(100dvh - rem(100));
+      border-radius: rem(35);
+      padding: rem(70);
+    }
+  }
+
+  &__title {
+    margin-bottom: 15px;
+
+    @include mobile-above {
+      margin-bottom: rem(15);
+    }
+  }
+
+  &__text {
+    p:not(:last-child) {
+      margin-bottom: 10px;
+
+      @include mobile-above {
+        margin-bottom: rem(10);
+      }
+    }
+  }
+}

@@ -149,7 +149,7 @@
             <button
               class="header__callback-button semi-bold"
               type="button"
-              data-js-popup-trigger="data-js-popup-body-1"
+              data-js-popup-trigger="callback"
             >Позвоните мне</button>
           </div>
 <!--          aria-expanded на бургере и aria-hidden на скрытом меню-->
@@ -265,7 +265,7 @@
                 <button
                   class="hero__button hero__button--green"
                   type="button"
-                  data-js-popup-trigger="data-js-popup-body-2"
+                  data-js-popup-trigger="calculate"
                 >
                   <span>Рассчитать стоимость материалов и монтажа</span>
                   <svg
@@ -280,7 +280,7 @@
                 <button
                   class="hero__button hero__button--orange"
                   type="button"
-                  data-js-popup-trigger="data-js-popup-body-3"
+                  data-js-popup-trigger="viewings"
                 >
                   <span>записаться на просмотр объектов</span>
                   <svg
@@ -316,7 +316,7 @@
         </div>
       </section>
       <section class="content"></section>
-      <div class="popup" data-js-popup-body-1>
+      <div class="popup" data-js-popup-body="callback">
         <div class="popup__inner">
           <button
             class="popup__close"
@@ -353,18 +353,27 @@
               class="popup__input"
               id="popup-input-tel"
               type="tel"
+              placeholder='+7 (___) ___-__-__'
+              data-js-input-mask="+{7} (000) 000-00-00"
+              required
             >
-            <button
-              class="popup__button"
-              type="submit"
-            >
-              Позвоните мне
+            <button class="popup__button">
+              <span>Позвоните мне</span>
+              <svg
+                class="popup__arrow-icon"
+                viewBox="0 0 29 29"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M26.3585 12.7588L1.35874 12.7588L1.35874 15.4762L26.3585 15.4762L26.3585 12.7588Z"/>
+                <path d="M21.5903 20.8462L19.6688 18.9247L24.4341 14.1594L19.6688 9.39414L21.5903 7.47266L28.2771 14.1594L21.5903 20.8462Z"/>
+              </svg>
             </button>
             <div class="popup__privacy">
               <input
                 id="popup-checkbox"
                 class="popup__privacy-checkbox"
                 type="checkbox"
+                required
               >
               <label
                 class="popup__privacy-label"
@@ -375,6 +384,7 @@
               <button
                 class="popup__privacy-button"
                 type="button"
+                data-js-popup-trigger="privacy"
               >
                 Политики конфиденциальности
               </button>
@@ -383,7 +393,7 @@
           </form>
         </div>
       </div>
-      <div class="popup" data-js-popup-body-2>
+      <div class="popup" data-js-popup-body="calculate">
         <div class="popup__inner">
           <button
             class="popup__close"
@@ -410,15 +420,57 @@
             class="popup__form"
             action=""
           >
-            <label class="popup__label" for="popup-input-tel-2">Введите номер телефона</label>
-            <input class="popup__input" id="popup-input-tel-2">
+            <label
+              class="popup__label"
+              for="popup-input-tel-2"
+            >
+              Введите номер телефона
+            </label>
+            <input
+              class="popup__input"
+              id="popup-input-tel-2"
+              type="tel"
+              placeholder='+7 (___) ___-__-__'
+              data-js-input-mask="+{7} (000) 000-00-00"
+              required
+            >
             <button class="popup__button">
-              Позвоните мне
+              <span>Позвоните мне</span>
+              <svg
+                class="popup__arrow-icon"
+                viewBox="0 0 29 29"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M26.3585 12.7588L1.35874 12.7588L1.35874 15.4762L26.3585 15.4762L26.3585 12.7588Z"/>
+                <path d="M21.5903 20.8462L19.6688 18.9247L24.4341 14.1594L19.6688 9.39414L21.5903 7.47266L28.2771 14.1594L21.5903 20.8462Z"/>
+              </svg>
             </button>
+            <div class="popup__privacy">
+              <input
+                id="popup-checkbox-2"
+                class="popup__privacy-checkbox"
+                type="checkbox"
+                required
+              >
+              <label
+                class="popup__privacy-label"
+                for="popup-checkbox-2"
+              >
+                Нажимая кнопку вы соглашаетесь с условиями
+              </label>
+              <button
+                class="popup__privacy-button"
+                type="button"
+                data-js-popup-trigger="privacy"
+              >
+                Политики конфиденциальности
+              </button>
+            </div>
+
           </form>
         </div>
       </div>
-      <div class="popup" data-js-popup-body-3>
+      <div class="popup" data-js-popup-body="viewings">
         <div class="popup__inner">
           <button
             class="popup__close"
@@ -445,12 +497,96 @@
             class="popup__form"
             action=""
           >
-            <label class="popup__label" for="popup-input-tel-3">Введите номер телефона</label>
-            <input class="popup__input" id="popup-input-tel-3">
+            <label
+              class="popup__label"
+              for="popup-input-tel-3"
+            >
+              Введите номер телефона
+            </label>
+            <input
+              class="popup__input"
+              id="popup-input-tel-3"
+              type="tel"
+              placeholder='+7 (___) ___-__-__'
+              data-js-input-mask="+{7} (000) 000-00-00"
+              required
+            >
             <button class="popup__button">
-              Позвоните мне
+              <span>Позвоните мне</span>
+              <svg
+                class="popup__arrow-icon"
+                viewBox="0 0 29 29"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M26.3585 12.7588L1.35874 12.7588L1.35874 15.4762L26.3585 15.4762L26.3585 12.7588Z"/>
+                <path d="M21.5903 20.8462L19.6688 18.9247L24.4341 14.1594L19.6688 9.39414L21.5903 7.47266L28.2771 14.1594L21.5903 20.8462Z"/>
+              </svg>
             </button>
+            <div class="popup__privacy">
+              <input
+                id="popup-checkbox-3"
+                class="popup__privacy-checkbox"
+                type="checkbox"
+                required
+              >
+              <label
+                class="popup__privacy-label"
+                for="popup-checkbox-3"
+              >
+                Нажимая кнопку вы соглашаетесь с условиями
+              </label>
+              <button
+                class="popup__privacy-button"
+                type="button"
+                data-js-popup-trigger="privacy"
+              >
+                Политики конфиденциальности
+              </button>
+            </div>
+
           </form>
+        </div>
+      </div>
+      <div class="privacy-popup" data-js-popup-body="privacy">
+        <div class="privacy-popup__inner">
+          <button
+            class="popup__close"
+            type="button"
+            data-js-popup-close
+          >
+            <svg
+              class="popup__close-icon"
+              viewBox="0 0 20 21"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M19.3588 16.5662L13.1187 10.2029L19.3588 3.83955C20.2137 2.96615 20.2137 1.53695 19.3588 0.663556C18.4927 -0.221185 17.1048 -0.221185 16.2387 0.663556L10.0097 7.02689L3.7696 0.663556C2.90354 -0.209842 1.51561 -0.221185 0.649549 0.663556C-0.205413 1.5483 -0.205413 2.96615 0.649549 3.83955L6.88966 10.2029L0.649549 16.5662C-0.216516 17.4396 -0.216516 18.8688 0.649549 19.7422C1.08258 20.1846 1.64885 20.4001 2.20402 20.4001C2.75919 20.4001 3.33657 20.1846 3.7585 19.7422L10.0097 13.3902L16.2498 19.7536C16.6829 20.1959 17.238 20.4114 17.8043 20.4114C18.3706 20.4114 18.9368 20.1959 19.3588 19.7536C20.2137 18.8688 20.2137 17.4396 19.3588 16.5662Z"/>
+            </svg>
+          </button>
+          <h3 class="privacy-popup__title">Политика конфиденциальности</h3>
+          <div class="privacy-popup__text">
+            <p>Соблюдение Вашей конфиденциальности важно для нас. По этой причине, мы разработали Политику Конфиденциальности, которая описывает, как мы используем и храним Вашу информацию. Пожалуйста, ознакомьтесь с нашими правилами соблюдения конфиденциальности и сообщите нам, если у вас возникнут какие-либо вопросы.</p>
+            <p>Сбор и использование персональной информации:</p>
+            <p>Под персональной информацией понимаются данные, которые могут быть использованы для идентификации определенного лица либо связи с ним.</p>
+            <p>От вас может быть запрошено предоставление вашей персональной информации в любой момент, когда вы связываетесь с нами.</p>
+            <p>Ниже приведены некоторые примеры типов персональной информации, которую мы можем собирать, и как мы можем использовать такую информацию.</p>
+            <p>Какую персональную информацию мы собираем:</p>
+            <p>Когда вы оставляете заявку на сайте, мы можем собирать различную информацию, включая ваши имя, номер телефона, адрес электронной почты и т.д.</p>
+            <p> Как мы используем вашу персональную информацию:</p>
+            <p>Собираемая нами персональная информация позволяет нам связываться с вами и сообщать об уникальных предложениях, акциях и других мероприятиях и ближайших событиях.</p>
+            <p>Собираемая нами персональная информация позволяет нам связываться с вами и сообщать об уникальных предложениях, акциях и других мероприятиях и ближайших событиях.
+              Время от времени, мы можем использовать вашу персональную информацию для отправки важных уведомлений и сообщений.
+              Мы также можем использовать персональную информацию для внутренних целей, таких как проведения аудита, анализа данных и различных исследований в целях улучшения услуг предоставляемых нами и предоставления Вам рекомендаций относительно наших услуг.
+              Если вы принимаете участие в розыгрыше призов, конкурсе или сходном стимулирующем мероприятии, мы можем использовать предоставляемую вами информацию для управления такими программами.</p>
+            <p> Раскрытие информации третьим лицам:</p>
+            <p>Мы не раскрываем полученную от Вас информацию третьим лицам.</p>
+            <p>Исключения:</p>
+            <p>В случае если необходимо — в соответствии с законом, судебным порядком, в судебном разбирательстве, и/или на основании публичных запросов или запросов от государственных органов на территории РФ — раскрыть вашу персональную информацию. Мы также можем раскрывать информацию о вас если мы определим, что такое раскрытие необходимо или уместно в целях безопасности, поддержания правопорядка, или иных общественно важных случаях.
+              В случае реорганизации, слияния или продажи мы можем передать собираемую нами персональную информацию соответствующему третьему лицу – правопреемнику.</p>
+            <p> Защита персональной информации:</p>
+            <p>Мы предпринимаем меры предосторожности — включая административные, технические и физические — для защиты вашей персональной информации от утраты, кражи, и недобросовестного использования, а также от несанкционированного доступа, раскрытия, изменения и уничтожения.</p>
+            <p>Соблюдение вашей конфиденциальности на уровне компании:</p>
+            <p>Для того чтобы убедиться, что ваша персональная информация находится в безопасности, мы доводим нормы соблюдения конфиденциальности и безопасности до наших сотрудников, и строго следим за исполнением мер соблюдения конфиденциальности.</p>
+          </div>
         </div>
       </div>
     </main>

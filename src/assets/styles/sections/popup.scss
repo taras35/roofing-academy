@@ -14,13 +14,11 @@
   }
 
   &__inner {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    translate: -50% -50%;
+    @include abs-center;
     background-image: url('../../images/popup-bg.jpg');
     background-position: center;
     background-repeat: no-repeat;
+    background-size: cover;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -28,7 +26,6 @@
     @include mobile-above {
       max-width: rem(550);
       width: 100%;
-      min-height: rem(650);
       border-radius: rem(35);
       padding-inline: rem(70);
       padding-block: rem(70) rem(93);
@@ -46,8 +43,8 @@
       max-width: rem(44);
       width: 100%;
       min-height: rem(44);
-      top: rem(45);
-      right: rem(45);
+      top: rem(30);
+      right: rem(30);
     }
 
     @include hover {
@@ -121,32 +118,147 @@
     }
   }
 
-  &__label {}
+  &__label {
+    color: var(--color-true-black);
+    opacity: .75;
+    align-self: start;
 
-  &__input {}
+    @include mobile-above {
+      font-size: rem(12);
+      margin-left: rem(35);
+    }
+  }
 
-  &__button {}
+  &__input {
+    background-color: var(--color-white);
+    border: 2px solid transparent;
+    letter-spacing: 5%;
+
+    @include mobile-above {
+      width: rem(356);
+      height: rem(85);
+      border-radius: rem(85);
+      padding-block: rem(24);
+      padding-inline: rem(46) rem(84);
+      margin-bottom: rem(12);
+      font-size: rem(18);
+      border-width: rem(2);
+    }
+
+    &:user-invalid {
+      border-color: var(--color-error);
+    }
+  }
+
+  &__button {
+    @include flex-center(true);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.32px;
+    color: var(--color-white);
+    background-color: var(--color-orange);
+    box-shadow: 0 0 17px 0 rgba(255, 255, 255, 0.25) inset;
+    border: none;
+    user-select: none;
+
+    @include mobile-above {
+      width: rem(356);
+      height: rem(85);
+      border-radius: rem(85);
+      letter-spacing: rem(0.32);
+      margin-bottom: rem(7);
+    }
+
+    @include hover {
+      background-color: var(--color-orange-hover);
+    }
+
+    span {
+      flex: 0 1 150px;
+
+      @include mobile-above {
+        flex: 0 1 rem(135);
+      }
+    }
+  }
 
   &__privacy {
     display: grid;
     grid-template-rows: auto auto;
     grid-template-columns: auto auto;
+    align-items: center;
+    font-weight: 500;
+    line-height: 1.75;
 
     @include mobile-above {
       column-gap: rem(19);
+      font-size: rem(12);
     }
 
     &-checkbox {
+      position: relative;
       grid-row: span 2;
+      appearance: none;
+      border: 2px solid var(--color-dark-grey);
+
+      @include mobile-above {
+        width: rem(18);
+        height: rem(18);
+        border-radius: rem(4);
+        border-width: rem(2);
+      }
+
+      &::after {
+        @include abs-center;
+        content: '';
+        width: 0;
+        height: 0;
+        background-color: var(--color-orange);
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg viewBox='0 0 8 6' xmlns='http://www.w3.org/2000/svg' %3e%3cpath d='M7.07168 0.731813L6.43723 0.123109C6.35168 0.0410363 6.24475 0 6.12356 0C6.00238 0 5.89545 0.0410363 5.8099 0.123109L2.75881 3.05036L1.39723 1.7372C1.31168 1.65513 1.20475 1.61409 1.08356 1.61409C0.962376 1.61409 0.855446 1.65513 0.769901 1.7372L0.135446 2.34591C0.0427723 2.42798 0 2.53057 0 2.64684C0 2.76311 0.0427723 2.8657 0.128317 2.94777L1.81069 4.56186L2.44515 5.17057C2.53069 5.25264 2.63762 5.29368 2.75881 5.29368C2.88 5.29368 2.98693 5.25264 3.07248 5.17057L3.70693 4.56186L7.07168 1.33368C7.15723 1.25161 7.2 1.14902 7.2 1.03275C7.2 0.916477 7.15723 0.813886 7.07168 0.731813Z' fill='white' /%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-size: 60% 60%;
+        background-position: center;
+        transition: all var(--transition-duration) ease;
+
+        @include mobile-above {
+          border-radius: rem(4);
+        }
+      }
+
+      &:checked::after {
+        @include mobile-above {
+          width: rem(18);
+          height: rem(18);
+        }
+      }
+
+      &:user-invalid {
+        border-color: var(--color-error);
+      }
     }
 
-    &-label {}
+    &-label {
+
+    }
 
     &-button {
       display: inline-block;
       color: var(--color-orange);
       background-color: transparent;
       border: none;
+      justify-self: start;
+      padding: 0;
+    }
+  }
+
+  &__arrow-icon {
+    width: 29px;
+    height: 29px;
+    fill: var(--color-white);
+
+    @include mobile-above {
+      width: rem(29);
+      height: rem(29);
     }
   }
 }
